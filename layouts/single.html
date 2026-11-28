@@ -3,6 +3,6 @@
 <div class="wrap prose">
   {{ if eq .Section "aktuelles" }}<p class="muted"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time></p>{{ end }}
   {{ .Content }}
-  {{ if eq .Section "aktuelles" }}<p><a href="{{ "/aktuelles/" | relURL }}">← Alle Neuigkeiten</a></p>{{ end }}
+  {{ if eq .Section "aktuelles" }}<p><a href="{{ "aktuelles/" | relURL }}">← Alle Neuigkeiten</a></p>{{ end }}
 </div>
 {{ end }}

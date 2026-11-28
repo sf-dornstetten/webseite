@@ -2,7 +2,7 @@
 {{ range $v.mannschaften }}
 <section class="card team">
   <h2>{{ .name }} <span class="badge">{{ .liga }}</span></h2>
-  <p><a href="{{ .spielplan | relURL }}">Spielplan {{ $v.saison }} (PDF)</a></p>
+  <p><a href="{{ strings.TrimPrefix "/" .spielplan | relURL }}">Spielplan {{ $v.saison }} (PDF)</a></p>
   <h3>Kommende Spiele</h3>
   {{ partial "termine.html" (dict "mannschaft" .nr) }}
 </section>
