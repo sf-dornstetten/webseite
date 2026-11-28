@@ -1,0 +1,62 @@
+# Hugo-Konfiguration – Schachfreunde Dornstetten-Pfalzgrafenweiler e.V.
+# Die baseURL wird beim Deploy aus scripts/deploy.conf gesetzt.
+baseURL = "https://www.schachfreunde-dornstetten-pfalzgrafenweiler.de/"
+locale = "de-DE"
+defaultContentLanguage = "de"
+title = "Schachfreunde Dornstetten-Pfalzgrafenweiler e.V."
+enableRobotsTXT = true
+disableKinds = ["taxonomy", "term", "rss"]
+
+# Abgelaufene Inhalte (expiryDate) und Entwürfe werden NICHT veröffentlicht.
+buildExpired = false
+buildDrafts = false
+buildFuture = false
+
+[params]
+  description = "Schachverein in Dornstetten (Kreis Freudenstadt): Training jeden Dienstag ab 18 Uhr im Oberen Torhaus, drei Mannschaften, Jugend- und Schulschach. Gäste willkommen!"
+
+[markup.goldmark.renderer]
+  unsafe = true   # erlaubt HTML innerhalb von Markdown
+
+[menus]
+  [[menus.main]]
+    name = "Verein"
+    pageRef = "/verein"
+    weight = 10
+  [[menus.main]]
+    name = "Training"
+    pageRef = "/training"
+    weight = 20
+  [[menus.main]]
+    name = "Mannschaften"
+    pageRef = "/mannschaften"
+    weight = 30
+  [[menus.main]]
+    name = "Jugend"
+    pageRef = "/jugend"
+    weight = 40
+  [[menus.main]]
+    name = "Aktuelles"
+    pageRef = "/aktuelles"
+    weight = 50
+  [[menus.main]]
+    name = "Mitglied werden"
+    pageRef = "/mitglied-werden"
+    weight = 60
+  [[menus.main]]
+    name = "Kontakt"
+    pageRef = "/kontakt"
+    weight = 70
+
+  [[menus.footer]]
+    name = "Impressum"
+    pageRef = "/impressum"
+    weight = 10
+  [[menus.footer]]
+    name = "Datenschutz"
+    pageRef = "/datenschutz"
+    weight = 20
+  [[menus.footer]]
+    name = "Kontakt"
+    pageRef = "/kontakt"
+    weight = 30

@@ -1,0 +1,7 @@
+﻿"Type","Host","Value","Priority","Weight","Port","TTL"
+"A","schachfreunde-dornstetten-pfalzgrafenweiler.de","185.230.63.171","","","","3600"
+"A","schachfreunde-dornstetten-pfalzgrafenweiler.de","185.230.63.186","","","","3600"
+"A","schachfreunde-dornstetten-pfalzgrafenweiler.de","185.230.63.107","","","","3600"
+"NS","schachfreunde-dornstetten-pfalzgrafenweiler.de","ns2.wixdns.net","","","","86400"
+"NS","schachfreunde-dornstetten-pfalzgrafenweiler.de","ns3.wixdns.net","","","","86400"
+"CNAME","www.schachfreunde-dornstetten-pfalzgrafenweiler.de","cdn3.wixdns.net","","","","3600"

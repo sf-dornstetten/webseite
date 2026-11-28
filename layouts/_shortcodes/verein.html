@@ -1,0 +1,4 @@
+{{- /* Gibt einen Wert aus data/verein.yaml aus, z. B. {{< verein "kontakt.email" >}} */ -}}
+{{- $val := hugo.Data.verein -}}
+{{- range split (.Get 0) "." }}{{ $val = index $val . }}{{ end -}}
+{{- partial "val.html" $val -}}

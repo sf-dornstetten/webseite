@@ -1,0 +1,22 @@
+{{ $v := hugo.Data.verein }}
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p class="footer-title">{{ $v.name }}</p>
+      <p>{{ $v.anschrift.zusatz }}<br>{{ $v.anschrift.strasse }}<br>{{ $v.anschrift.plz }} {{ $v.anschrift.ort }}</p>
+    </div>
+    <div>
+      <p class="footer-title">Training</p>
+      <p>Jeden {{ $v.training.tag }} {{ $v.training.uhrzeit }}<br>{{ $v.training.ort }}, Dornstetten</p>
+    </div>
+    <div>
+      <p class="footer-title">Links</p>
+      <ul class="plain">
+        {{ range site.Menus.footer }}<li><a href="{{ .URL }}">{{ .Name }}</a></li>{{ end }}
+        <li><a href="{{ $v.links.nuliga }}" rel="noopener">Ergebnisse auf nuLiga</a></li>
+        <li><a href="{{ $v.links.lichess }}" rel="noopener">Lichess-Team</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">© {{ now.Year }} {{ $v.name }}</div>
+</footer>

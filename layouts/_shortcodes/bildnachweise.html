@@ -1,0 +1,5 @@
+<ul class="credits">
+{{ range hugo.Data.bildnachweise }}
+  <li><a href="{{ .quelle }}" rel="noopener">„{{ .titel }}“</a> von {{ .autor }}, Lizenz: {{ if .lizenz_url }}<a href="{{ .lizenz_url }}" rel="noopener">{{ .lizenz }}</a>{{ else }}{{ .lizenz }}{{ end }}, via Wikimedia Commons{{ with .bearbeitung }} ({{ . }}){{ end }}</li>
+{{ end }}
+</ul>

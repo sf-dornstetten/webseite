@@ -1,0 +1,44 @@
+# Termine – vergangene Termine werden beim Build automatisch ausgeblendet.
+# Neue Termine einfach unten anhängen (Reihenfolge egal, es wird nach Datum sortiert).
+#
+# Felder:
+#   datum:      "JJJJ-MM-TT" (in Anführungszeichen!)
+#   titel:      kurze Überschrift
+#   text:       optional, Details (z. B. Paarung)
+#   mannschaft: optional, 1/2/3 – dann erscheint der Termin auch auf der Mannschaftsseite
+#   heim:       optional, true = Heimspiel im Oberen Torhaus
+#
+# Quelle Mannschaftskämpfe: Spielpläne Saison 2026/2027 (static/dokumente/).
+# Erstgenannte Mannschaft hat Heimrecht.
+
+# --- 1. Mannschaft, Landesliga ---
+- { datum: "2026-09-26", titel: "Landesliga, Runde 1", mannschaft: 1, text: "SC Bisingen-Steinh. 1 – SF D.-Pfalzgrafenweiler 1" }
+- { datum: "2026-10-17", titel: "Landesliga, Runde 2", mannschaft: 1, heim: true, text: "SF D.-Pfalzgrafenweiler 1 – SV Stock.-Frommern 1" }
+- { datum: "2026-11-14", titel: "Landesliga, Runde 3", mannschaft: 1, text: "SV Rottweil 1 – SF D.-Pfalzgrafenweiler 1" }
+- { datum: "2026-12-05", titel: "Landesliga, Runde 4", mannschaft: 1, heim: true, text: "SF D.-Pfalzgrafenweiler 1 – Sfr. Winterlingen 1" }
+- { datum: "2027-01-09", titel: "Landesliga, Runde 5", mannschaft: 1, text: "SR Heuberg-Gosheim 1 – SF D.-Pfalzgrafenweiler 1" }
+- { datum: "2027-02-13", titel: "Landesliga, Runde 6", mannschaft: 1, heim: true, text: "SF D.-Pfalzgrafenweiler 1 – SV Balingen 1" }
+- { datum: "2027-03-13", titel: "Landesliga, Runde 7", mannschaft: 1, text: "SK Horb 1 – SF D.-Pfalzgrafenweiler 1" }
+- { datum: "2027-04-03", titel: "Landesliga, Runde 8", mannschaft: 1, heim: true, text: "SF D.-Pfalzgrafenweiler 1 – SG Turm Albstadt 1" }
+- { datum: "2027-04-17", titel: "Landesliga, Runde 9", mannschaft: 1, text: "SC Nusplingen 1 – SF D.-Pfalzgrafenweiler 1 (gemeinsame Schlussrunde in Nusplingen)" }
+
+# --- 2. Mannschaft, A-Klasse ---
+- { datum: "2026-09-26", titel: "A-Klasse, Runde 1", mannschaft: 2, heim: true, text: "SK Bebenhausen 4 – SF D.-Pfalzgrafenweiler 2 (Bebenhausen 4 spielt immer auswärts)" }
+- { datum: "2026-11-07", titel: "A-Klasse, Runde 2", mannschaft: 2, heim: true, text: "SF D.-Pfalzgrafenweiler 2 – SG Turm Albstadt 3" }
+- { datum: "2026-11-28", titel: "A-Klasse, Runde 3", mannschaft: 2, text: "SC Nusplingen 2 – SF D.-Pfalzgrafenweiler 2" }
+- { datum: "2027-01-16", titel: "A-Klasse, Runde 5", mannschaft: 2, heim: true, text: "SF D.-Pfalzgrafenweiler 2 – SV Trossingen 2" }
+- { datum: "2027-02-13", titel: "A-Klasse, Runde 6", mannschaft: 2, text: "SC Bisingen-Steinh. 2 – SF D.-Pfalzgrafenweiler 2" }
+- { datum: "2027-03-06", titel: "A-Klasse, Runde 7", mannschaft: 2, heim: true, text: "SF D.-Pfalzgrafenweiler 2 – SV Schömberg 1" }
+- { datum: "2027-03-20", titel: "A-Klasse, Runde 8", mannschaft: 2, text: "SV Balingen 4 – SF D.-Pfalzgrafenweiler 2" }
+- { datum: "2027-04-17", titel: "A-Klasse, Runde 9", mannschaft: 2, heim: true, text: "SF D.-Pfalzgrafenweiler 2 – SG Donautal Tuttlingen 3" }
+
+# --- 3. Mannschaft, B-Klasse Nord ---
+- { datum: "2026-11-14", titel: "B-Klasse Nord, Runde 2", mannschaft: 3, heim: true, text: "SF D.-Pfalzgrafenweiler 3 – SV Rangendingen 3" }
+- { datum: "2026-12-05", titel: "B-Klasse Nord, Runde 3", mannschaft: 3, text: "SC Hechingen 2 – SF D.-Pfalzgrafenweiler 3" }
+- { datum: "2027-01-30", titel: "B-Klasse Nord, Runde 4", mannschaft: 3, heim: true, text: "SF D.-Pfalzgrafenweiler 3 – SV Balingen 5" }
+- { datum: "2027-02-27", titel: "B-Klasse Nord, Runde 5", mannschaft: 3, text: "SC Bisingen-Steinh. 3 – SF D.-Pfalzgrafenweiler 3" }
+- { datum: "2027-03-20", titel: "B-Klasse Nord, Runde 6", mannschaft: 3, heim: true, text: "SF D.-Pfalzgrafenweiler 3 – SV Stock.-Frommern 3" }
+- { datum: "2027-04-10", titel: "B-Klasse Nord, Runde 7", mannschaft: 3, text: "SK Horb 3 – SF D.-Pfalzgrafenweiler 3" }
+
+# --- Weitere Termine (Beispiel) ---
+# - { datum: "2027-01-19", titel: "Vereinsblitzmeisterschaft", text: "Im Oberen Torhaus, Beginn 18 Uhr" }

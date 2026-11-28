@@ -1,0 +1,32 @@
+{{ $k := hugo.Data.verein.kontakt }}
+{{ if hasPrefix (string $k.web3forms_key) "TODO" }}
+  <p>{{ partial "val.html" $k.web3forms_key }}</p>
+{{ end }}
+<form class="contact-form" action="https://api.web3forms.com/submit" method="POST">
+  <input type="hidden" name="access_key" value="{{ $k.web3forms_key }}">
+  <input type="hidden" name="subject" value="Kontaktanfrage über die Webseite">
+  <input type="hidden" name="from_name" value="Webseite {{ hugo.Data.verein.kurzname }}">
+  <input type="hidden" name="redirect" value="{{ "danke/" | absURL }}">
+  {{/* Spamschutz: unsichtbares Feld, das nur Bots ausfüllen */}}
+  <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+  <label for="f-name">Name *</label>
+  <input id="f-name" type="text" name="name" required autocomplete="name">
+
+  <label for="f-email">E-Mail *</label>
+  <input id="f-email" type="email" name="email" required autocomplete="email">
+
+  <label for="f-thema">Worum geht es?</label>
+  <select id="f-thema" name="Thema">
+    <option>Probetraining / Mitgliedschaft</option>
+    <option>Jugend / Schulschach</option>
+    <option>Turniere / Mannschaften</option>
+    <option>Sonstiges</option>
+  </select>
+
+  <label for="f-msg">Nachricht *</label>
+  <textarea id="f-msg" name="message" rows="6" required></textarea>
+
+  <p class="small muted">Mit dem Absenden werden deine Angaben zur Bearbeitung der Anfrage per E-Mail an den Vorstand übermittelt. Details in der <a href="{{ "/datenschutz/" | relURL }}">Datenschutzerklärung</a>.</p>
+  <button class="btn btn-primary" type="submit">Nachricht senden</button>
+</form>

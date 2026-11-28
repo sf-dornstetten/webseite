@@ -1,0 +1,2 @@
+{{- /* Gibt einen Wert aus; Werte mit "TODO" werden auffällig markiert (deploy.sh blockiert dann). */ -}}
+{{- if hasPrefix (string .) "TODO" -}}<mark class="todo">{{ . }}</mark>{{- else -}}{{ . }}{{- end -}}

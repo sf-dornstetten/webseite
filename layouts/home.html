@@ -1,0 +1,59 @@
+{{ define "main" }}
+{{ $v := hugo.Data.verein }}
+<section class="hero">
+  <div class="wrap hero-inner">
+    <p class="eyebrow">Schachverein seit {{ $v.gegruendet }} · Kreis Freudenstadt</p>
+    <h1>Schach in Dornstetten</h1>
+    <p class="lead">Jeden {{ $v.training.tag }} {{ $v.training.uhrzeit }} im Oberen Torhaus. Ob Anfänger, Wiedereinsteiger oder Turnierspieler: Komm einfach vorbei!</p>
+    <p class="actions">
+      <a class="btn btn-primary" href="{{ "/kontakt/" | relURL }}">Probetraining anfragen</a>
+      <a class="btn btn-ghost" href="{{ "/training/" | relURL }}">Training &amp; Anfahrt</a>
+    </p>
+  </div>
+</section>
+
+<section class="wrap section">
+  <div class="prose intro">{{ .Content }}</div>
+  <div class="grid-3">
+    <a class="card feature" href="{{ "/training/" | relURL }}">
+      <span class="feature-icon" aria-hidden="true">♜</span>
+      <h3>Training</h3>
+      <p>Jede Woche gemeinsam spielen, analysieren und dazulernen, mitten in der Altstadt von Dornstetten.</p>
+    </a>
+    <a class="card feature" href="{{ "/mannschaften/" | relURL }}">
+      <span class="feature-icon" aria-hidden="true">♛</span>
+      <h3>Mannschaften</h3>
+      <p>Drei Teams von der B-Klasse bis zur Landesliga im Bezirk Alb/Schwarzwald.</p>
+    </a>
+    <a class="card feature" href="{{ "/jugend/" | relURL }}">
+      <span class="feature-icon" aria-hidden="true">♟</span>
+      <h3>Jugend &amp; Schulschach</h3>
+      <p>Jugendbetreuung durch erfahrene Spieler und eine Schach-AG am Gymnasium Dornstetten.</p>
+    </a>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap two-col">
+    <div>
+      <h2>Nächste Termine</h2>
+      {{ partial "termine.html" (dict "limit" 5) }}
+      <p><a class="more" href="{{ "/aktuelles/" | relURL }}">Alle Termine →</a></p>
+    </div>
+    <div>
+      <h2>Aktuelles</h2>
+      {{ $news := first 3 (where site.RegularPages "Section" "aktuelles").ByDate.Reverse }}
+      {{ range $news }}{{ partial "news-card.html" . }}{{ else }}<p class="muted">Derzeit keine Neuigkeiten.</p>{{ end }}
+    </div>
+  </div>
+</section>
+
+<section class="wrap section cta">
+  <img src="{{ "images/schach-spieler.jpg" | relURL }}" alt="Älterer Herr zieht eine Figur bei einer Schachpartie im Freien" loading="lazy">
+  <div>
+    <h2>Lust auf eine Partie?</h2>
+    <p>Bei uns ist jeder willkommen, der Interesse am Schach hat, ganz unabhängig von Alter und Spielstärke. Schau unverbindlich beim Training vorbei oder schreib uns.</p>
+    <p class="actions"><a class="btn btn-primary" href="{{ "/mitglied-werden/" | relURL }}">Mitglied werden</a></p>
+  </div>
+</section>
+{{ end }}

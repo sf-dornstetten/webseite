@@ -1,0 +1,6 @@
+<section class="page-hero"{{ with .Params.bild }} style="--hero: url('{{ . | relURL }}')"{{ end }}>
+  <div class="wrap">
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.untertitel }}<p class="lead">{{ . }}</p>{{ end }}
+  </div>
+</section>

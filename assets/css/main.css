@@ -1,0 +1,141 @@
+/* Schachfreunde Dornstetten-Pfalzgrafenweiler – Stylesheet
+   Farben zentral hier ändern: */
+:root {
+  --ink: #1c2620;
+  --green: #1f3a2e;
+  --green-2: #2c5241;
+  --ivory: #f7f3ea;
+  --paper: #ffffff;
+  --brass: #b9802f;
+  --brass-dark: #8f5f1c;
+  --muted: #5d6b63;
+  --line: #e2dccd;
+  --radius: 12px;
+  --shadow: 0 1px 2px rgba(0,0,0,.05), 0 6px 20px rgba(31,58,46,.08);
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: var(--font); font-size: 1.0625rem; line-height: 1.65; color: var(--ink); background: var(--ivory); }
+img { max-width: 100%; height: auto; display: block; border-radius: var(--radius); }
+a { color: var(--green-2); text-underline-offset: 3px; }
+a:hover { color: var(--brass-dark); }
+h1, h2, h3 { font-family: var(--serif); line-height: 1.2; color: var(--green); }
+h1 { font-size: clamp(2rem, 5vw, 3.2rem); margin: 0 0 .5rem; }
+h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin: 2.2rem 0 1rem; }
+h3 { font-size: 1.25rem; margin: 1.6rem 0 .5rem; }
+.wrap { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
+.muted { color: var(--muted); }
+.small { font-size: .9rem; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; background: #fff; padding: .5rem 1rem; z-index: 10; }
+:focus-visible { outline: 3px solid var(--brass); outline-offset: 2px; }
+
+/* Header */
+.site-header { background: var(--green); color: var(--ivory); position: sticky; top: 0; z-index: 5; box-shadow: 0 2px 10px rgba(0,0,0,.15); }
+.header-inner { display: flex; align-items: center; justify-content: space-between; min-height: 68px; gap: 1rem; }
+.brand { display: flex; align-items: center; gap: .7rem; color: var(--ivory); text-decoration: none; }
+.brand:hover { color: #fff; }
+.brand-mark { font-size: 2.1rem; line-height: 1; background: var(--ivory); color: var(--green); width: 46px; height: 46px; display: grid; place-items: center; border-radius: 10px; }
+.brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+.brand-text strong { font-family: var(--serif); font-size: 1.2rem; letter-spacing: .02em; }
+.brand-text small { font-size: .78rem; opacity: .85; }
+nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: .2rem; }
+nav a { color: var(--ivory); text-decoration: none; padding: .5rem .7rem; border-radius: 8px; font-size: .97rem; display: block; }
+nav a:hover, nav a[aria-current="page"] { background: rgba(255,255,255,.12); color: #fff; }
+.nav-toggle { display: none; }
+@media (max-width: 960px) {
+  .nav-desktop { display: none; }
+  .nav-toggle { display: block; }
+  .nav-toggle summary { list-style: none; cursor: pointer; padding: .6rem; display: grid; gap: 5px; }
+  .nav-toggle summary::-webkit-details-marker { display: none; }
+  .nav-toggle summary span { display: block; width: 26px; height: 2px; background: var(--ivory); border-radius: 2px; }
+  .nav-toggle[open] nav { position: absolute; left: 0; right: 0; top: 68px; background: var(--green); padding: .5rem 1.25rem 1rem; box-shadow: 0 8px 16px rgba(0,0,0,.2); }
+  .nav-toggle nav ul { flex-direction: column; }
+}
+
+/* Hero */
+.hero { position: relative; color: #fff; background: linear-gradient(100deg, rgba(20,38,30,.88) 0%, rgba(20,38,30,.65) 55%, rgba(20,38,30,.25) 100%), url("../images/dornstetten-panorama.jpg") center/cover; }
+.hero-inner { padding: clamp(4rem, 12vw, 8rem) 0; max-width: 680px; margin-left: max(1.25rem, calc((100% - 1120px) / 2)); }
+.hero h1 { color: #fff; }
+.hero .lead { font-size: 1.2rem; opacity: .95; }
+.eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: .8rem; color: #e9c98f; margin: 0 0 .8rem; font-weight: 600; }
+.actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.6rem; }
+
+.page-hero { background: linear-gradient(rgba(20,38,30,.82), rgba(20,38,30,.82)), var(--hero, none) center/cover, var(--green); color: #fff; padding: clamp(2.5rem, 7vw, 4.5rem) 0; }
+.page-hero h1 { color: #fff; }
+.page-hero .lead { margin: 0; font-size: 1.15rem; opacity: .92; }
+
+/* Buttons */
+.btn { display: inline-block; padding: .8rem 1.4rem; border-radius: 999px; font-weight: 600; text-decoration: none; border: 2px solid transparent; cursor: pointer; font-size: 1rem; font-family: inherit; transition: transform .15s, background .15s; }
+.btn:hover { transform: translateY(-1px); }
+.btn-primary { background: var(--brass); color: #fff; }
+.btn-primary:hover { background: var(--brass-dark); color: #fff; }
+.btn-ghost { border-color: rgba(255,255,255,.7); color: #fff; }
+.btn-ghost:hover { background: rgba(255,255,255,.12); color: #fff; }
+.btn-ghost-dark { border-color: var(--green); color: var(--green); }
+
+/* Layout-Bausteine */
+.section { padding: 3.5rem 0; }
+.intro { max-width: 760px; margin: 0 auto 2.5rem; text-align: center; font-size: 1.12rem; }
+.grid-3 { display: grid; gap: 1.4rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.two-col { display: grid; gap: 2.5rem; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: start; }
+.card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem; box-shadow: var(--shadow); }
+.card h3 { margin-top: .3rem; }
+.feature { text-decoration: none; color: var(--ink); transition: transform .15s, box-shadow .15s; }
+.feature:hover { transform: translateY(-3px); color: var(--ink); box-shadow: 0 10px 28px rgba(31,58,46,.14); }
+.feature-icon { font-size: 2.4rem; color: var(--brass); line-height: 1; }
+.band { background: #efe8d8; padding: 3rem 0; }
+.band h2 { margin-top: 0; }
+.news-card { margin-bottom: 1rem; }
+.news-card h3 { margin: .2rem 0 .4rem; }
+.news-card h3 a { text-decoration: none; color: var(--green); }
+.more { font-weight: 600; text-decoration: none; }
+.cta { display: grid; gap: 2.5rem; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: center; }
+.badge { display: inline-block; font-family: var(--font); font-size: .75rem; font-weight: 600; background: var(--green); color: var(--ivory); padding: .15rem .55rem; border-radius: 999px; vertical-align: middle; }
+
+/* Termine */
+.termine { list-style: none; padding: 0; margin: 0; display: grid; gap: .7rem; }
+.termine li { display: flex; gap: 1rem; align-items: center; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: .75rem 1rem; }
+.termine time { flex: 0 0 64px; text-align: center; background: var(--green); color: var(--ivory); border-radius: 10px; padding: .35rem 0; line-height: 1.1; }
+.t-day { display: block; font-size: 1.45rem; font-weight: 700; font-family: var(--serif); }
+.t-mon, .t-year { display: block; font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; }
+.t-year { opacity: .7; }
+
+/* Fließtext-Seiten */
+.prose { max-width: 780px; padding: 2.5rem 0 3.5rem; }
+.wrap.prose { margin-inline: auto; }
+.prose img { margin: 2rem 0; }
+.prose ul, .prose ol { padding-left: 1.3rem; }
+.prose li { margin: .3rem 0; }
+.info-box { background: var(--paper); border-left: 5px solid var(--brass); border-radius: var(--radius); padding: 1.2rem 1.5rem; box-shadow: var(--shadow); margin-bottom: 2rem; }
+.info-box p { margin: .4rem 0; }
+.people { list-style: none; padding: 0 !important; display: grid; gap: .8rem; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.people li { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: .9rem 1.1rem; margin: 0 !important; }
+.people .role { display: block; font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--brass-dark); }
+.team { margin: 1.5rem 0; }
+.team h2 { margin-top: 0; }
+.credits { font-size: .9rem; }
+
+/* Formular */
+.contact-form { display: grid; gap: .35rem; }
+.contact-form label { font-weight: 600; margin-top: .6rem; }
+.contact-form input, .contact-form textarea, .contact-form select { font: inherit; padding: .7rem .85rem; border: 1px solid #cfc7b5; border-radius: 8px; background: #fff; width: 100%; }
+.contact-form input:focus, .contact-form textarea:focus, .contact-form select:focus { border-color: var(--green-2); outline: 2px solid rgba(44,82,65,.25); }
+.contact-form button { justify-self: start; margin-top: .6rem; }
+.hp { position: absolute !important; left: -5000px; }
+
+/* Platzhalter, die vor dem Go-Live ausgefüllt werden müssen */
+mark.todo { background: #ffe066; color: #5a4300; padding: .1rem .35rem; border-radius: 4px; font-weight: 600; }
+
+/* Footer */
+.site-footer { background: var(--ink); color: #d9d5ca; margin-top: 2rem; padding: 2.5rem 0 1.2rem; font-size: .95rem; }
+.site-footer a { color: #f0d9ad; }
+.footer-grid { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.footer-title { font-family: var(--serif); color: #fff; font-size: 1.1rem; margin: 0 0 .4rem; }
+.plain { list-style: none; padding: 0; margin: 0; }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,.12); margin-top: 2rem; padding-top: 1rem; font-size: .85rem; opacity: .75; }
+.prose .termine { padding-left: 0; }
+.prose .termine li { margin: 0; }

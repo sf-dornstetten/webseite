@@ -1,0 +1,89 @@
+# Zentrale Vereinsdaten – werden auf mehreren Seiten verwendet
+# (Impressum, Kontakt, Footer, Training, Verein).
+# Hier ändern = überall geändert.
+#
+# Werte, die mit "TODO" beginnen, erscheinen auf der Seite als gelbe
+# Markierung, und deploy.sh bricht ab, bis sie ausgefüllt sind.
+
+name: "Schachfreunde Dornstetten-Pfalzgrafenweiler e.V."
+kurzname: "SF Dornstetten-Pfalzgrafenweiler"
+gegruendet: 1986
+
+# Anschrift laut bisherigem Impressum: "Oberes Torhaus, 72280 Dornstetten".
+# Hausnummer laut Abschnitt Trainingszeiten: Hauptstraße 10.
+anschrift:
+  zusatz: "Oberes Torhaus"
+  strasse: "Hauptstraße 10"
+  plz: "72280"
+  ort: "Dornstetten"
+
+# Vereinsregister – NICHT auf der alten Webseite angegeben, bitte aus dem
+# Registerauszug bzw. der Satzung übernehmen.
+register:
+  gericht: "TODO: Registergericht (z. B. Amtsgericht Stuttgart) eintragen"
+  nummer: "TODO: Vereinsregister-Nummer (VR …) eintragen"
+
+# Vertretungsberechtigt nach § 26 BGB laut Satzung. Bisheriges Impressum
+# nennt nur den 1. Vorsitzenden – bitte mit der Satzung abgleichen.
+vertretungsberechtigt:
+  - "Thomas Klaiß (1. Vorsitzender)"
+vertretung_hinweis: "TODO: Laut Satzung prüfen, ob weitere Vorstände (z. B. 2. Vorsitzender) vertretungsberechtigt sind, und ergänzen. Danach diese Zeile auf \"\" setzen."
+
+# Verantwortlich für redaktionelle Inhalte (§ 18 Abs. 2 MStV)
+redaktion_verantwortlich: "TODO: Name der verantwortlichen Person (z. B. Pressewart) + Anschrift (Vereinsanschrift genügt in der Regel)"
+
+kontakt:
+  email: "sfdornstetten@gmail.com"
+  telefon: "0160 / 95449883"
+  telefon_name: "Thomas Klaiß"
+  # Kontaktformular über Web3Forms (kostenlos): Auf https://web3forms.com mit der
+  # Empfänger-Adresse (z. B. Google-Gruppe) einen Access Key erzeugen und hier eintragen.
+  # Der Key ist kein Geheimnis und darf öffentlich im Repo stehen.
+  web3forms_key: "TODO: Web3Forms Access Key eintragen (siehe DEPLOYMENT.md)"
+
+training:
+  tag: "Dienstag"
+  uhrzeit: "ab 18 Uhr"
+  ort: "Oberes Torhaus"
+  adresse: "Hauptstraße 10, 72280 Dornstetten"
+  karte_url: "https://www.openstreetmap.org/search?query=Hauptstra%C3%9Fe%2010%2C%2072280%20Dornstetten"
+
+links:
+  nuliga: "https://svw-schach.liga.nu/cgi-bin/WebObjects/nuLigaSCHACHDE.woa/wa/clubPools?club=11971"
+  lichess: "https://lichess.org/team/sf-dornstetten-pfalzgrafenweiler"
+
+vorstand:
+  - funktion: "1. Vorsitzender"
+    name: "Thomas Klaiß"
+  - funktion: "2. Vorsitzender"
+    name: "Sven Günter"
+  - funktion: "Schriftführer"
+    name: "Tim Wälde"
+  - funktion: "Kassenwart"
+    name: "Maximilian Seeger"
+  - funktion: "Spielleiter"
+    name: "Johann Marker"
+  - funktion: "Jugendleiter"
+    name: "Dr. Markus Klotz"
+  - funktion: "Pressewart"
+    name: "Hans-Martin Mannheimer"
+
+jugendbetreuer:
+  - "Thomas Klaiß"
+  - "Karl-Heinz Jetter"
+  - "Dr. Markus Klotz"
+
+mannschaften:
+  - nr: 1
+    name: "1. Mannschaft"
+    liga: "Landesliga"
+    spielplan: "/dokumente/spielplan-landesliga-2026-27.pdf"
+  - nr: 2
+    name: "2. Mannschaft"
+    liga: "A-Klasse"
+    spielplan: "/dokumente/spielplan-a-klasse-2026-27.pdf"
+  - nr: 3
+    name: "3. Mannschaft"
+    liga: "B-Klasse Nord"
+    spielplan: "/dokumente/spielplan-b-klasse-2026-27.pdf"
+saison: "2026/2027"

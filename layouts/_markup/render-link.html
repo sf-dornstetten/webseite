@@ -1,0 +1,6 @@
+{{- /* Interne Links (/seite/) funktionieren auch, wenn die Seite in einem Unterordner liegt. */ -}}
+{{- $href := .Destination -}}
+{{- if hasPrefix $href "/" }}{{ $href = relURL (strings.TrimPrefix "/" $href) }}{{ end -}}
+{{- $ext := hasPrefix .Destination "http" -}}
+<a href="{{ $href | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if $ext }} rel="noopener"{{ end }}>{{ .Text | safeHTML }}</a>
+{{- /**/ -}}

@@ -1,0 +1,6 @@
+<article class="card news-card">
+  <time datetime="{{ .Date.Format "2006-01-02" }}" class="muted">{{ .Date | time.Format ":date_long" }}</time>
+  <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+  <p>{{ .Summary | plainify | truncate 180 }}</p>
+  <a class="more" href="{{ .RelPermalink }}">Weiterlesen →</a>
+</article>

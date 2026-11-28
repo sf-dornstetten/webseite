@@ -1,0 +1,12 @@
+{{ define "main" }}
+{{ partial "page-hero.html" . }}
+<div class="wrap">
+  <div class="prose">{{ .Content }}</div>
+  <div class="grid-3">
+    {{ range .Pages.ByDate.Reverse }}{{ partial "news-card.html" . }}{{ end }}
+  </div>
+  {{ if not .Pages }}<p class="muted">Derzeit gibt es keine Neuigkeiten.</p>{{ end }}
+  <h2>Kommende Termine</h2>
+  {{ partial "termine.html" (dict "limit" 10) }}
+</div>
+{{ end }}

@@ -1,0 +1,16 @@
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="{{ "/" | relURL }}" aria-label="Startseite">
+      <span class="brand-mark" aria-hidden="true">♞</span>
+      <span class="brand-text">
+        <strong>Schachfreunde</strong>
+        <small>Dornstetten-Pfalzgrafenweiler e.V.</small>
+      </span>
+    </a>
+    <details class="nav-toggle">
+      <summary aria-label="Menü öffnen"><span></span><span></span><span></span></summary>
+      {{ partial "nav.html" . }}
+    </details>
+    <div class="nav-desktop">{{ partial "nav.html" . }}</div>
+  </div>
+</header>
