@@ -31,6 +31,11 @@ if [[ -n "$(git status --porcelain)" ]]; then
 fi
 
 # 2. Bauen (abgelaufene News und vergangene Termine fallen dabei automatisch raus)
+# Testphase (ohne eigene Domain): Suchmaschinen aussperren
+if [[ -z "${CUSTOM_DOMAIN}" ]]; then
+  export HUGO_PARAMS_NOINDEX=true
+  echo "ℹ️  Testphase: Seite wird für Suchmaschinen gesperrt (noindex), bis CUSTOM_DOMAIN gesetzt ist."
+fi
 echo "🔨 Baue Seite für $BASE_URL …"
 hugo --gc --minify --cleanDestinationDir --baseURL "$BASE_URL"
 
